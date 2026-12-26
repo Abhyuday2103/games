@@ -3,7 +3,7 @@
 // Every phone also keeps the scrambled notes and puts back any that a broker has lost.
 (() => {
   const $ = (id) => document.getElementById(id);
-  const BROKERS = window.GIFT_BROKERS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  const BROKERS = window.GIFT_BROKERS || ['wss://broker.hivemq.com:8884/mqtt', 'wss://public:public@public.cloud.shiftr.io', 'wss://test.mosquitto.org:8081/mqtt'];
   const enc = new TextEncoder(), dec = new TextDecoder();
   const notes = new Map(), gone = new Set();
   const raw = new Map(), clients = [];
