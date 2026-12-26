@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#a3123a">
+<title>Find Your Gift</title>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a3123a;--deep:#7d0b2b;--kraft:#e9c896;--edge:#c99f63;--ink:#3a1c12;--pink:#ffc9d2}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html{color-scheme:light}
+body{min-height:100svh;font:17px/1.5 Figtree,system-ui,sans-serif;color:#fff;
+ background:repeating-linear-gradient(115deg,var(--red) 0 46px,var(--deep) 46px 92px) fixed var(--red);
+ padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+main{max-width:460px;margin:auto}
+h1{font:400 clamp(38px,11vw,54px)/1.02 Chango,Impact,sans-serif;text-align:center;margin:6px 0 22px}
+.tag{position:relative;background:var(--kraft);color:var(--ink);padding:74px 22px 24px;box-shadow:0 14px 0 -4px rgba(60,0,20,.45);
+ clip-path:polygon(17% 0,83% 0,100% 62px,100% 100%,0 100%,0 62px)}
+.tag::before{content:"";position:absolute;top:18px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 7px var(--edge)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+button{font:700 17px/1.2 Figtree,system-ui,sans-serif;min-height:50px;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;background:var(--red);color:#fff;width:100%}
+button:disabled{opacity:.55}
+.tabs button,button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #1b5fd0;outline-offset:2px}
+label{display:block;font-weight:700;margin:0 0 6px}
+input,textarea{width:100%;font:17px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff8ea;border:2px solid var(--edge);border-radius:8px;padding:12px;margin-bottom:16px}
+textarea{min-height:120px;resize:vertical;display:block}
+.note{font-size:15px;margin-top:12px}.err{font-weight:700;color:#8c0020;margin-top:12px}
+.hint{background:#fff8ea;border-radius:8px;padding:18px;font-size:21px;line-height:1.4;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{width:auto;min-height:44px}
+h2{font:400 25px/1.15 Chango,Impact,sans-serif}
+.share{text-align:center;margin-top:34px}.share p{margin-bottom:12px}
+.qr{display:inline-block;background:#fff;padding:12px;border-radius:10px;line-height:0;margin-bottom:14px}.qr svg{width:170px;height:170px}
+.share button{background:var(--pink);color:var(--deep)}
+</style>
+</head>
+<body>
+<main>
+<h1>Find your gift</h1>
+
+<section class="tag" id="start" hidden>
+  <h2>Start a gift hunt</h2>
+  <p style="margin:10px 0 18px">Got a link from a friend? Open that one. Otherwise start a new hunt and share the link.</p>
+  <button id="new">Start a new hunt</button>
+</section>
+
+<section class="tag" id="app" hidden>
+  <div class="tabs">
+    <button id="tFind" aria-pressed="true">Find my gift</button>
+    <button id="tHide" aria-pressed="false">I hid a gift</button>
+  </div>
+  <form id="find">
+    <label for="me">Your name</label>
+    <input id="me" autocomplete="off" maxlength="40" required>
+    <button>Where's my gift?</button>
+    <div id="out" aria-live="polite"></div>
+  </form>
+  <form id="hide" hidden>
+    <label for="to">Who is the gift for?</label>
+    <input id="to" autocomplete="off" maxlength="40" required placeholder="Their name">
+    <label for="txt">Where can they find it?</label>
+    <textarea id="txt" maxlength="500" required placeholder="Look behind the couch, left side"></textarea>
+    <button id="send">Send it anonymously</button>
+    <p class="note">Your name is never asked for or saved.</p>
+  </form>
+  <div id="sent" hidden>
+    <h2 id="sentTo"></h2>
+    <p style="margin:10px 0 18px">They'll see it when they type their name.</p>
+    <button id="again">Done</button>
+    <button id="undo" class="quiet" style="margin-top:10px">Take it back and edit</button>
+  </div>
+  <p id="err" class="err" role="alert" hidden></p>
+</section>
+
+<section class="share" id="share" hidden>
+  <p>Everyone scans this to join</p>
+  <div class="qr" id="qr"></div>
+  <button id="copy">Copy the link</button>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
